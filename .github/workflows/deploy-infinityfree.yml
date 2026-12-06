@@ -1,0 +1,63 @@
+name: Deploy Empodera CRIA para InfinityFree
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Montar estrutura htdocs e injetar credenciais
+        run: |
+          mkdir -p dist/config dist/storage
+          cp -r public/* dist/
+          cp -r public/.htaccess dist/ 2>/dev/null || true
+          cp -r config/* dist/config/ 2>/dev/null || true
+          cp -r config/.htaccess dist/config/ 2>/dev/null || true
+          cp -r storage/* dist/storage/ 2>/dev/null || true
+          cp -r storage/.htaccess dist/storage/ 2>/dev/null || true
+
+          python3 - << 'PY'
+          from pathlib import Path
+          base = Path("dist")
+          for php_file in base.rglob("*.php"):
+              txt = php_file.read_text(encoding="utf-8")
+              txt = txt.replace("__DIR__ . '/../config/", "__DIR__ . '/config/")
+              txt = txt.replace("__DIR__ . '/../storage'", "__DIR__ . '/storage'")
+              txt = txt.replace("__DIR__ . '/../../config/", "__DIR__ . '/../config/")
+              txt = txt.replace("__DIR__ . '/../../storage'", "__DIR__ . '/../storage'")
+              php_file.write_text(txt, encoding="utf-8")
+          PY
+
+          cat << 'PHP' > dist/config/database.php
+          <?php
+          declare(strict_types=1);
+
+          function getDB(): PDO {
+              static $pdo = null;
+              if ($pdo instanceof PDO) {
+                  return $pdo;
+              }
+              $dsn = "mysql:host=${{ secrets.DB_HOST }};dbname=${{ secrets.DB_NAME }};charset=utf8mb4";
+              $pdo = new PDO($dsn, "${{ secrets.DB_USER }}", "${{ secrets.DB_PASS }}", [
+                  PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                  PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                  PDO::ATTR_EMULATE_PREPARES   => false,
+              ]);
+              return $pdo;
+          }
+          PHP
+
+      - name: Enviar para htdocs via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftpupload.net
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          local-dir: ./dist/
+          server-dir: /htdocs/
+          dangerous-clean-slate: false

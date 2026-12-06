@@ -1,0 +1,6 @@
+deploy-infinityfree/
+*.zip
+.user.ini
+config/database.php
+storage/*.json
+!storage/.gitkeep

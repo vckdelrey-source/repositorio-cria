@@ -1,0 +1,19 @@
+RewriteEngine On
+
+# Bloqueia acesso direto a arquivos ocultos (.git, .env, .htaccess, etc.)
+RewriteRule "(^|/)\." - [F,L]
+
+# Impede listagem de diretórios
+Options -Indexes
+
+# Página inicial padrão e desativação de erros na tela
+DirectoryIndex login.php index.php
+php_flag display_errors Off
+php_flag log_errors On
+
+# Cabeçalhos básicos de proteção no navegador
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
