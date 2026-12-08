@@ -157,23 +157,11 @@ $localRetirada = trim((string) ($avisoInst['local_retirada'] ?? ''));
             padding-right: 4px;
         }
 
-        .logos-group img {
-            height: 48px;
-            width: auto;
-            max-width: 132px;
-            object-fit: contain;
-            display: block;
-            transition: transform 0.22s ease;
-        }
-
         .logos-group img:hover {
             transform: scale(1.06);
         }
 
         @media (max-width: 720px) {
-            .logos-group img {
-                height: 40px;
-            }
         }
 
         .brand-identity {
@@ -645,6 +633,42 @@ $localRetirada = trim((string) ($avisoInst['local_retirada'] ?? ''));
         .footer-ribbon strong {
             color: var(--ink-plum);
         }
+        .brand-identity strong { display: inline-block; margin-left: 14px; }
+    
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .logos-group {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-shrink: 0;
+        }
+        .logos-group img {
+            height: 54px;
+            width: auto;
+            max-width: none;
+            object-fit: contain;
+            transform: none;
+            transition: transform 0.2s ease;
+        }
+        .logos-group img[src*="/assets/img/ete.png"],
+        .logos-group img[src*="/assets/img/empodera.png"] {
+            height: 76px;
+        }
+        .logos-group img:hover {
+            transform: scale(1.08);
+        }
+        .brand-identity {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-left: 14px;
+        }
     </style>
 </head>
 <body>
@@ -711,7 +735,7 @@ $localRetirada = trim((string) ($avisoInst['local_retirada'] ?? ''));
                     <span><?= e($sigla !== '' ? $sigla : $instituicaoNome) ?></span>
                 </div>
                 <h1>Olá, <em><?= e($nome) ?></em>!</h1>
-                <p>Acesse com privacidade os serviços de assistência social, agendamento psicológico e economia circular da sua instituição.</p>
+                <p>Acesse com privacidade os serviços de assistência social, psicologia escolar e economia circular da sua instituição.</p>
             </div>
 
             <div class="note-card" aria-live="polite">
@@ -766,26 +790,26 @@ $localRetirada = trim((string) ($avisoInst['local_retirada'] ?? ''));
             <article
                 class="coquette-card"
                 data-href="/modulos/psicologia.php"
-                data-search="agendamento psicologico acolhimento horarios escuta"
-                data-tag="02 • ACOLHIMENTO"
-                data-title="Agendamento Psicológico"
-                data-desc="Consulte horários disponíveis e agende, remarque ou cancele seu acolhimento com privacidade."
+                data-search="psicologia escolar clinico sensor porta livre ocupado"
+                data-tag="02 • PSICOLOGIA ESCOLAR"
+                data-title="Psicologia Escolar"
+                data-desc="Diferenças entre psicólogo escolar e clínico, sem agendamento clínico, e status em tempo real da porta da sala."
             >
                 <div>
                     <div class="card-top">
-                        <span class="chapter-badge">02 • Escuta</span>
+                        <span class="chapter-badge">02 • Psicologia</span>
                         <span class="module-emblem" aria-hidden="true">
                             <svg><use href="#icon-psicologia"/></svg>
                         </span>
                     </div>
-                    <h2>Agendamento Psicológico</h2>
-                    <p>Veja os horários livres, agende seu acolhimento com sigilo ou remarque e cancele quando precisar.</p>
+                    <h2>Psicologia Escolar</h2>
+                    <p>Entenda a atuação escolar e clínica, sem agendamento de consultório, e veja se a porta da sala está livre ou ocupada.</p>
                     <div class="card-extra">
-                        Atendimento individual reservado com gestão autônoma de horários.
+                        Monitoramento da porta via sensor e esclarecimento institucional sobre psicologia escolar.
                     </div>
                 </div>
                 <div class="card-actions">
-                    <a href="/modulos/psicologia.php" class="btn-ribbon">Agendar acolhimento</a>
+                    <a href="/modulos/psicologia.php" class="btn-ribbon">Ver psicologia e porta</a>
                 </div>
             </article>
 

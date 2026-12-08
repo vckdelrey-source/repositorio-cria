@@ -1,5 +1,3 @@
-CREATE DATABASE IF NOT EXISTS empodera_cria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE empodera_cria;
 
 CREATE TABLE instituicoes (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -107,3 +105,29 @@ INSERT INTO psico_horarios (instituicao_id, data_atendimento, hora_inicio, hora_
 INSERT INTO market_produtos (instituicao_id, vendedor_id, titulo, descricao, categoria, estado_conservacao, tipo_negociacao, valor, status) VALUES
 (1, 1, 'Livro de Lógica e Algoritmos', 'Exemplar bem conservado, sem rasuras, ideal para iniciantes.', 'livros', 'otimo', 'troca', 0.00, 'disponivel'),
 (1, 1, 'Kit Protoboard e Jumpers', 'Usado apenas em aulas práticas, funcionando perfeitamente.', 'materiais_tecnicos', 'bom', 'venda', 25.00, 'disponivel');
+
+-- Tabela de status da porta da Psicologia Escolar (Sensor IoT)
+CREATE TABLE IF NOT EXISTS status_sala_psicologia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sala VARCHAR(80) NOT NULL DEFAULT 'Sala da Psicologia Escolar',
+    status_porta ENUM('livre', 'ocupado') NOT NULL DEFAULT 'livre',
+    origem VARCHAR(50) NOT NULL DEFAULT 'sensor_porta',
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO status_sala_psicologia (id, sala, status_porta, origem)
+VALUES (1, 'Sala da Psicologia Escolar', 'livre', 'sistema_inicial')
+ON DUPLICATE KEY UPDATE sala = sala;
+
+-- Tabela de status da porta da Psicologia Escolar (Sensor IoT)
+CREATE TABLE IF NOT EXISTS status_sala_psicologia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sala VARCHAR(80) NOT NULL DEFAULT 'Sala da Psicologia Escolar',
+    status_porta ENUM('livre', 'ocupado') NOT NULL DEFAULT 'livre',
+    origem VARCHAR(50) NOT NULL DEFAULT 'sensor_porta',
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO status_sala_psicologia (id, sala, status_porta, origem)
+VALUES (1, 'Sala da Psicologia Escolar', 'livre', 'sistema_inicial')
+ON DUPLICATE KEY UPDATE sala = sala;
